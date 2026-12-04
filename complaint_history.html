@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Complaints - AawazSetu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/complaint-history.css') }}">
+</head>
+<body>
+
+    <div class="navbar">
+        <h2>Aawaz Setu</h2>
+        <div class="nav-links">
+            <a href="/">Dashboard</a>
+            <a href="{{ url_for('complaint_step1') }}">Report Issue</a>
+            <a href="{{ url_for('complaint_history.my_complaints') }}" class="active">My Complaints</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header-row">
+            <div>
+                <h1 class="header-title">My Complaints</h1>
+                <p class="subtitle">Track every issue you have reported and its current status.</p>
+            </div>
+            <a class="btn-primary" href="{{ url_for('complaint_step1') }}">+ Report New Issue</a>
+        </div>
+
+        {% if error %}
+            <div class="error-msg">We could not load your complaints right now. Please try again later.</div>
+        {% else %}
+
+        <div class="summary">
+            <div class="summary-card">
+                <div class="count">{{ total_all }}</div>
+                <div class="label">Total</div>
+            </div>
+            {% for s in statuses %}
+            <div class="summary-card">
+                <div class="count">{{ summary.get(s, 0) }}</div>
+                <div class="label">{{ s }}</div>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% if total_all == 0 %}
+            <div class="empty">
+                <p>You have not reported any issues yet.</p>
+                <a class="btn-primary" href="{{ url_for('complaint_step1') }}">Report your first issue</a>
+            </div>
+        {% else %}
+
+            <form class="filters" method="GET" action="{{ url_for('complaint_history.my_complaints') }}">
+                <div>
+                    <label for="status">Status</label>
+                    <select id="status" name="status">
+                        <option value="">All statuses</option>
+                        {% for s in statuses %}
+                        <option value="{{ s }}" {% if s == status %}selected{% endif %}>{{ s }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label for="category">Category</label>
+                    <select id="category" name="category">
+                        <option value="">All categories</option>
+                        {% for c in categories %}
+                        <option value="{{ c }}" {% if c == category %}selected{% endif %}>{{ c }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Filter</button>
+                {% if status or category %}
+                    <a class="btn-link" href="{{ url_for('complaint_history.my_complaints') }}">Clear filters</a>
+                {% endif %}
+            </form>
+
+            {% if complaints %}
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Title</th>
+                        <th class="hide-mobile">Category</th>
+                        <th>Status</th>
+                        <th class="hide-mobile">Reported</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in complaints %}
+                    <tr>
+                        <td>{{ c.id }}</td>
+                        <td><a href="{{ url_for('complaint_history.complaint_detail', complaint_id=c.id) }}">{{ c.title }}</a></td>
+                        <td class="hide-mobile">{{ c.category or 'Other' }}</td>
+                        <td><span class="status {{ status_css(c.status) }}">{{ c.status or 'Pending' }}</span></td>
+                        <td class="hide-mobile">{{ c.created_at.strftime('%d %b %Y') if c.created_at and c.created_at.strftime is defined else c.created_at }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+                <div class="empty">No complaints match these filters.</div>
+            {% endif %}
+
+            {% if pages > 1 %}
+            <div class="pagination">
+                {% if page > 1 %}
+                    <a href="{{ url_for('complaint_history.my_complaints', status=status or None, category=category or None, page=page - 1) }}">&larr; Previous</a>
+                {% else %}
+                    <span class="disabled">&larr; Previous</span>
+                {% endif %}
+                <span>Page {{ page }} of {{ pages }}</span>
+                {% if page < pages %}
+                    <a href="{{ url_for('complaint_history.my_complaints', status=status or None, category=category or None, page=page + 1) }}">Next &rarr;</a>
+                {% else %}
+                    <span class="disabled">Next &rarr;</span>
+                {% endif %}
+            </div>
+            {% endif %}
+
+        {% endif %}
+        {% endif %}
+    </div>
+
+</body>
+</html>

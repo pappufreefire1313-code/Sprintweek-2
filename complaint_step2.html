@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Photo - AawazSetu</title>
+    <style>
+        :root { --primary: #0f172a; --accent: #d4af37; --bg: #f8f9fa; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg); margin: 0; padding: 0; color: #333; }
+        .navbar { background-color: var(--primary); color: white; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; }
+        .nav-links a { color: #a0aec0; text-decoration: none; margin-right: 20px; font-weight: 500; }
+        .nav-links a.active { color: white; border-bottom: 2px solid var(--accent); padding-bottom: 5px; }
+        .container { max-width: 800px; margin: 40px auto; background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); padding: 40px; }
+        .header-title { color: var(--primary); font-size: 28px; margin-bottom: 5px; }
+        .subtitle { color: #666; margin-bottom: 30px; }
+        
+        .wizard-steps { display: flex; justify-content: center; align-items: center; margin-bottom: 40px; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .step { display: flex; align-items: center; margin: 0 20px; color: #999; }
+        .step.active { color: var(--primary); font-weight: bold; }
+        .step.completed { color: var(--primary); font-weight: bold; }
+        .step-circle { width: 30px; height: 30px; border-radius: 50%; background: #eee; display: flex; align-items: center; justify-content: center; margin-right: 10px; font-size: 14px; }
+        .step.active .step-circle { background: var(--primary); color: white; }
+        .step.completed .step-circle { background: #27ae60; color: white; }
+        .step-line { width: 100px; height: 2px; background: #eee; margin: 0 10px; }
+
+        .upload-box { border: 2px dashed #cbd5e0; border-radius: 10px; padding: 40px; text-align: center; background: #fafafa; margin-bottom: 20px; }
+        .upload-box input[type="file"] { display: none; }
+        .upload-label { display: inline-block; background: white; border: 1px solid #cbd5e0; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; color: var(--primary); margin-top: 15px; }
+        
+        .btn-container { display: flex; justify-content: space-between; margin-top: 30px; align-items: center;}
+        .btn-group-right { display: flex; gap: 15px; }
+        .btn-secondary { background-color: transparent; color: #666; padding: 12px 20px; border: 1px solid #ddd; border-radius: 6px; font-size: 16px; cursor: pointer; text-decoration: none;}
+        .btn-primary { background-color: var(--primary); color: white; padding: 12px 25px; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; transition: 0.3s; }
+        .btn-skip { background: none; border: none; color: #666; text-decoration: underline; cursor: pointer; font-size: 14px;}
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <h2>Aawaz Setu</h2>
+        <div class="nav-links">
+            <a href="#">Dashboard</a>
+            <a href="#" class="active">Report Issue</a>
+            <a href="/my-complaints">My Complaints</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1 class="header-title">Add Photo</h1>
+        <p class="subtitle">This is optional. A photo can help us understand the issue better.</p>
+
+        <div class="wizard-steps">
+            <div class="step completed"><div class="step-circle">✓</div> Details</div>
+            <div class="step-line"></div>
+            <div class="step active"><div class="step-circle">2</div> Photo</div>
+            <div class="step-line"></div>
+            <div class="step"><div class="step-circle">3</div> Location</div>
+        </div>
+
+        <form method="POST" action="/complaint/step2" enctype="multipart/form-data">
+            
+            <div class="upload-box">
+                <div style="font-size: 30px; color: #a0aec0;">📷</div>
+                <h3 style="color: var(--primary); margin: 10px 0;">Drag and drop a photo here</h3>
+                <p style="color: #999; margin: 5px 0;">OR</p>
+                <label for="photo" class="upload-label">Browse Files</label>
+                <!-- This is where Aayan hooks up the file upload -->
+                <input type="file" id="photo" name="photo" accept="image/jpeg, image/png">
+                <p style="font-size: 12px; color: #999; margin-top: 15px;">JPG / PNG — Maximum 5MB</p>
+            </div>
+
+            <div class="btn-container">
+                <a href="/complaint/step1" class="btn-secondary">← Back</a>
+                <div class="btn-group-right">
+                    <button type="submit" name="action" value="skip" class="btn-skip">Skip</button>
+                    <button type="submit" name="action" value="next" class="btn-primary">Next: Confirm Location →</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

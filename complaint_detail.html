@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint #{{ complaint.id }} - AawazSetu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/complaint-history.css') }}">
+</head>
+<body>
+
+    <div class="navbar">
+        <h2>Aawaz Setu</h2>
+        <div class="nav-links">
+            <a href="/">Dashboard</a>
+            <a href="{{ url_for('complaint_step1') }}">Report Issue</a>
+            <a href="{{ url_for('complaint_history.my_complaints') }}" class="active">My Complaints</a>
+        </div>
+    </div>
+
+    {% macro fmt(dt) -%}
+        {{ dt.strftime('%d %b %Y, %I:%M %p') if dt and dt.strftime is defined else (dt or '—') }}
+    {%- endmacro %}
+
+    <div class="container">
+        <p><a class="btn-link" href="{{ url_for('complaint_history.my_complaints') }}">&larr; Back to My Complaints</a></p>
+
+        <div class="header-row">
+            <h1 class="header-title">Complaint #{{ complaint.id }}: {{ complaint.title }}</h1>
+            <span class="status {{ status_css(complaint.status) }}">{{ complaint.status or 'Pending' }}</span>
+        </div>
+
+        <dl class="detail-grid">
+            <dt>Category</dt>      <dd>{{ complaint.category or 'Other' }}</dd>
+            <dt>Ward</dt>          <dd>{{ complaint.ward_name or '—' }}</dd>
+            <dt>Severity</dt>      <dd>{{ complaint.severity or 1 }}</dd>
+            <dt>Reported on</dt>   <dd>{{ fmt(complaint.created_at) }}</dd>
+            <dt>Resolved on</dt>   <dd>{{ fmt(complaint.resolved_at) if complaint.resolved_at else 'Not resolved yet' }}</dd>
+            {% if complaint.latitude is not none and complaint.longitude is not none %}
+            <dt>Location</dt>      <dd>{{ complaint.latitude }}, {{ complaint.longitude }}</dd>
+            {% endif %}
+            {% if complaint.photo_url and complaint.photo_url != 'no_photo.jpg' %}
+            <dt>Photo</dt>         <dd>{{ complaint.photo_url }}</dd>
+            {% endif %}
+        </dl>
+
+        <h3>Description</h3>
+        <div class="description">{{ complaint.description }}</div>
+    </div>
+
+</body>
+</html>
